@@ -1,6 +1,10 @@
 const { constants } = require("../constants");
 const errorHandler = (err, req, res, next) => {
-  const statusCode = res.statusCode ? res.statusCode : 500;
+  const statusCode =
+    res.statusCode && res.statusCode !== 200
+      ? res.statusCode
+      : constants.SERVER_ERROR;
+
   switch (statusCode) {
     case constants.VALIDATION_ERROR:
       res.json({
